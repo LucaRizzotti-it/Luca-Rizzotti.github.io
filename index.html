@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Luca Rizzotti • Projects</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- Top Nav (GitHub-like) -->
+    <header class="topbar">
+      <div class="topbar__left">
+        <div class="mark" aria-hidden="true">⌂</div>
+        <div class="brand">
+          <div class="brand__name" id="profileName">Luca Rizzotti</div>
+          <div class="brand__tagline" id="profileTagline">
+            Finance + Quant • Building clean research & tools
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar__right">
+        <div class="search">
+          <span class="search__icon" aria-hidden="true">⌕</span>
+          <input
+            id="searchInput"
+            class="search__input"
+            type="search"
+            placeholder="Search projects..."
+            aria-label="Search projects"
+          />
+        </div>
+
+        <button id="themeToggle" class="btn btn--ghost" type="button" aria-label="Toggle theme">
+          🌙
+        </button>
+
+        <a class="btn btn--primary" href="#add">+ Add project</a>
+      </div>
+    </header>
+
+    <div class="layout">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="avatar" aria-hidden="true">LR</div>
+
+        <h2 class="sidebar__title">Profile</h2>
+        <p class="sidebar__bio" id="profileBio">
+          MSc Finance. I build valuation models, factor strategies, and data-driven research.
+        </p>
+
+        <div class="sidebar__links">
+          <a class="link" href="#overview">Overview</a>
+          <a class="link" href="#projects">Projects</a>
+          <a class="link" href="#add">Upload</a>
+          <a class="link" href="#contact">Contact</a>
+        </div>
+
+        <div class="sidebar__meta">
+          <div class="metaRow">
+            <span class="metaLabel">Location</span>
+            <span class="metaValue">NY / NJ</span>
+          </div>
+          <div class="metaRow">
+            <span class="metaLabel">Focus</span>
+            <span class="metaValue">Quant, Macro, Valuation</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main -->
+      <main id="main" class="main">
+        <!-- Overview -->
+        <section id="overview" class="section">
+          <div class="section__header">
+            <h1 class="h1">Overview</h1>
+            <p class="muted">
+              This is a GitHub-style portfolio. Add projects below — they’ll appear in your list.
+            </p>
+          </div>
+
+          <div class="grid grid--2">
+            <article class="card">
+              <h3 class="card__title">What I do</h3>
+              <p class="card__text">
+                Research, modeling, and clean dashboards for finance topics: factor models, portfolio
+                optimization, macro drivers, and valuation.
+              </p>
+            </article>
+
+            <article class="card">
+              <h3 class="card__title">What you’ll find here</h3>
+              <p class="card__text">
+                Project pages with links, tags, and short summaries. You can keep it simple or expand
+                into a full blog + case studies later.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <!-- Projects -->
+        <section id="projects" class="section">
+          <div class="section__header section__header--row">
+            <div>
+              <h2 class="h2">Projects</h2>
+              <p class="muted">A list of your uploaded projects in a repo-like view.</p>
+            </div>
+
+            <div class="chips" aria-label="Filters">
+              <button class="chip chip--active" type="button" data-filter="all">All</button>
+              <button class="chip" type="button" data-filter="python">Python</button>
+              <button class="chip" type="button" data-filter="r">R</button>
+              <button class="chip" type="button" data-filter="excel">Excel</button>
+              <button class="chip" type="button" data-filter="research">Research</button>
+            </div>
+          </div>
+
+          <div class="repoHeader">
+            <div class="repoHeader__left">
+              <span class="repoHeader__count" id="projectCount">0</span>
+              <span class="muted">repositories</span>
+            </div>
+            <div class="repoHeader__right">
+              <button id="exportBtn" class="btn btn--ghost" type="button">Export JSON</button>
+              <button id="clearBtn" class="btn btn--danger" type="button">Clear</button>
+            </div>
+          </div>
+
+          <div id="projectList" class="repoList" aria-live="polite"></div>
+
+          <template id="projectRowTemplate">
+            <article class="repoRow">
+              <div class="repoRow__main">
+                <div class="repoRow__top">
+                  <a class="repoRow__name" data-role="titleLink" href="#" target="_blank" rel="noreferrer">
+                    Project Title
+                  </a>
+                  <span class="pill" data-role="typePill">Research</span>
+                </div>
+
+                <p class="repoRow__desc" data-role="desc">
+                  A short description of the project.
+                </p>
+
+                <div class="repoRow__meta">
+                  <span class="dot" aria-hidden="true"></span>
+                  <span class="repoRow__tag" data-role="tags">python • finance</span>
+                  <span class="repoRow__sep">•</span>
+                  <span class="repoRow__date" data-role="date">Updated today</span>
+                </div>
+              </div>
+
+              <div class="repoRow__actions">
+                <button class="btn btn--ghost btn--small" type="button" data-action="edit">Edit</button>
+                <button class="btn btn--danger btn--small" type="button" data-action="delete">Delete</button>
+              </div>
+            </article>
+          </template>
+        </section>
+
+        <!-- Upload / Add -->
+        <section id="add" class="section">
+          <div class="section__header">
+            <h2 class="h2">Upload a project</h2>
+            <p class="muted">
+              This form adds items to your Projects list (stored locally in the browser).
+            </p>
+          </div>
+
+          <form id="projectForm" class="form">
+            <div class="grid grid--2">
+              <label class="field">
+                <span class="field__label">Project title</span>
+                <input name="title" class="field__input" required maxlength="60" placeholder="e.g., Factor Model Backtest" />
+              </label>
+
+              <label class="field">
+                <span class="field__label">Link (GitHub / PDF / website)</span>
+                <input name="url" class="field__input" required placeholder="https://..." />
+              </label>
+            </div>
+
+            <label class="field">
+              <span class="field__label">Description</span>
+              <textarea
+                name="description"
+                class="field__input field__textarea"
+                required
+                maxlength="200"
+                placeholder="1–2 lines on what it does, results, and tools used."
+              ></textarea>
+              <span class="field__hint">Max 200 characters.</span>
+            </label>
+
+            <div class="grid grid--3">
+              <label class="field">
+                <span class="field__label">Type</span>
+                <select name="type" class="field__input">
+                  <option value="Research">Research</option>
+                  <option value="Python">Python</option>
+                  <option value="R">R</option>
+                  <option value="Excel">Excel</option>
+                  <option value="Dashboard">Dashboard</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span class="field__label">Tags</span>
+                <input name="tags" class="field__input" placeholder="python, quant, macro" />
+              </label>
+
+              <label class="field">
+                <span class="field__label">Visibility</span>
+                <select name="visibility" class="field__input">
+                  <option value="Public">Public</option>
+                  <option value="Private">Private</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="form__actions">
+              <button class="btn btn--primary" type="submit">Add project</button>
+              <button id="resetBtn" class="btn btn--ghost" type="button">Reset</button>
+              <span class="muted" id="formStatus" role="status" aria-live="polite"></span>
+            </div>
+          </form>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact" class="section">
+          <div class="section__header">
+            <h2 class="h2">Contact</h2>
+            <p class="muted">Add your links here (LinkedIn, email, GitHub).</p>
+          </div>
+
+          <div class="grid grid--2">
+            <a class="card card--link" href="https://github.com/" target="_blank" rel="noreferrer">
+              <h3 class="card__title">GitHub</h3>
+              <p class="card__text muted">github.com/your-username</p>
+            </a>
+
+            <a class="card card--link" href="https://www.linkedin.com/" target="_blank" rel="noreferrer">
+              <h3 class="card__title">LinkedIn</h3>
+              <p class="card__text muted">linkedin.com/in/your-profile</p>
+            </a>
+          </div>
+        </section>
+
+        <footer class="footer">
+          <span>© <span id="year"></span> Luca Rizzotti</span>
+          <span class="footer__sep">•</span>
+          <span class="muted">GitHub-style portfolio</span>
+        </footer>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
